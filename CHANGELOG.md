@@ -4,6 +4,13 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Numéros : [v
 
 ## [Non publié]
 
+### Modifié
+- Nouvelle interface : fond noir, un seul accent ambre pour les mesures, police Archivo intégrée au site.
+- Accueil en liste avec le dernier score et une mini-courbe par test.
+- Page de test façon Human Benchmark : une grande zone de jeu, on clique ou on appuie sur Espace et ça démarre ; le résultat, le détail et la progression s'affichent sur la même page.
+- Choix du mode en pastilles au-dessus de la zone de jeu, « Rejouer » avec Espace, « Arrêter » avec Échap.
+- Légende de la courbe écrite en clair sous le graphique.
+
 ## [0.1.0] - 2026-12-11
 
 ### Ajouté

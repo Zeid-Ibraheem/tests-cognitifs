@@ -14,12 +14,16 @@ const lagMetrics: Metric[] = LAG_BUCKETS.map((b) => ({
 export const verbalTest: TestDefinition = {
   id: "verbal",
   name: "Mémoire verbale",
-  summary: "Ce mot, tu l'as déjà vu pendant ce test ?",
+  summary: "Les mots défilent un par un. Celui-là, tu l'as déjà vu ?",
   instructions: [
-    "Les mots apparaissent un par un.",
-    "Réponds « Déjà vu » (touche V) s'il est déjà apparu pendant ce test, « Nouveau » (touche N) sinon.",
-    "La vitesse compte peu : vise la justesse.",
+    "Réponds « Déjà vu » (touche V) si le mot est déjà apparu pendant ce test, « Nouveau » (touche N) sinon.",
+    "Prends ton temps : seule la justesse compte.",
   ],
+  about: [
+    "Mesure ta mémoire de reconnaissance. En mode Standard, le score est d′ : ta capacité à distinguer les mots vus des nouveaux, sans l'effet de ta façon de répondre quand tu doutes. 0 = hasard, 2 = bon, 3 et plus = très bon.",
+    "Les mots viennent de trois niveaux de fréquence d'usage. Les mots rares sont en général mieux reconnus : c'est l'effet miroir, un des résultats les plus solides de la recherche sur la mémoire.",
+  ],
+  icon: '<path d="M3 5.5C6 4.5 9 4.6 12 6.5c3-1.9 6-2 9-1v13c-3-1-6-.9-9 1-3-1.9-6-2-9-1z"/><path d="M12 6.5v13"/>',
   category: "Mémoire",
   protocolVersion: 1,
   modes: [

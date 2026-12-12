@@ -48,6 +48,8 @@ export interface TestDefinition {
   name: string;
   summary: string;
   instructions: string[];
+  about: string[]; // ce que le test mesure et pourquoi (court)
+  icon: string; // contenu SVG (viewBox 0 0 24 24, trait)
   category: Category;
   protocolVersion: number; // à augmenter si le protocole change (scores non comparables)
   modes: Mode[];

@@ -1,9 +1,9 @@
 // Mémoire verbale : affichage et saisie.
+import { h } from "../../core/dom";
 import { createRng } from "../../core/random";
 import { createRun } from "../../core/run";
 import { nextFrame } from "../../core/timing";
 import type { Run, RunContext } from "../../core/types";
-import { h } from "../../core/dom";
 import { VERBAL_CONFIGS, VerbalSession, type WordBand } from "./logic";
 import bank from "./mots-fr.json";
 
@@ -13,20 +13,25 @@ export function startVerbal(area: HTMLElement, ctx: RunContext): Run {
     const session = new VerbalSession(bank.tranches as WordBand[], config, createRng(ctx.seed));
     const mainKey = config.lives === null ? "dPrime" : "score";
 
-    const status = h("div", { class: "verbal-statut" });
-    const word = h("div", { class: "verbal-mot", "aria-live": "polite" });
-    const seenBtn = h("button", { class: "bouton grand" }, "Déjà vu ", h("kbd", {}, "V"));
-    const newBtn = h("button", { class: "bouton grand" }, "Nouveau ", h("kbd", {}, "N"));
-    area.replaceChildren(h("div", { class: "verbal" }, status, word, h("div", { class: "verbal-boutons" }, seenBtn, newBtn)));
+    const left = h("span", {});
+    const score = h("span", {});
+    const word = h("div", { class: "jeu-grand verbal-mot", "aria-live": "polite" });
+    const seenBtn = h("button", { class: "bouton-jeu", type: "button" }, "Déjà vu", h("kbd", {}, "V"));
+    const newBtn = h("button", { class: "bouton-jeu", type: "button" }, "Nouveau", h("kbd", {}, "N"));
+    area.replaceChildren(
+      h("div", { class: "jeu-compteur verbal-statut" }, left, score),
+      h("div", { class: "jeu-centre" }, word, h("div", { class: "verbal-boutons" }, seenBtn, newBtn)),
+    );
 
     let shownAt = 0;
     let busy = true; // ignore les appuis tant que le mot n'est pas dessiné
 
     const renderStatus = () => {
-      const left = config.lives !== null
-        ? `Vies : ${"●".repeat(session.lives!)}${"○".repeat(config.lives - session.lives!)}`
-        : `Mot ${Math.min(session.trialCount + 1, config.length!)} / ${config.length}`;
-      status.textContent = `${left}   ·   Score : ${session.score}`;
+      left.replaceChildren(config.lives !== null
+        ? h("span", { class: "vies", "aria-label": `${session.lives} vies` },
+          ...Array.from({ length: config.lives }, (_, i) => h("i", { class: i < session.lives! ? "vie" : "vie perdue" })))
+        : `Mot ${Math.min(session.trialCount + 1, config.length!)} sur ${config.length}`);
+      score.textContent = `Score ${session.score}`;
     };
 
     const showNext = async () => {
@@ -48,7 +53,7 @@ export function startVerbal(area: HTMLElement, ctx: RunContext): Run {
         return;
       }
       if (!trial.correct) {
-        // erreur : bref signal visuel avant le mot suivant
+        // erreur : bref signal avant le mot suivant
         busy = true;
         word.classList.add("erreur");
         renderStatus();

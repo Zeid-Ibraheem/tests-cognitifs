@@ -42,7 +42,7 @@ export const settingsPage: Page = (root, app) => {
     }
   });
 
-  root.replaceChildren(h("section", { class: "page-reglages" },
+  root.replaceChildren(h("section", { class: "page-simple" },
     h("h1", {}, "Réglages"),
     message,
 

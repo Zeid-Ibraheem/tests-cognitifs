@@ -4,12 +4,16 @@ import { startReaction } from "./view";
 export const reactionTest: TestDefinition = {
   id: "reaction",
   name: "Temps de réaction",
-  summary: "Réagis dès que l'écran passe au vert.",
+  summary: "Quand le rouge passe au vert, clique le plus vite possible.",
   instructions: [
-    "L'écran est rouge : attends.",
-    "Dès qu'il passe au vert, clique, touche l'écran ou appuie sur Espace.",
+    "Attends sur le rouge. Dès que la zone passe au vert, clique, touche l'écran ou appuie sur Espace.",
     "Une réponse avant le vert, ou en moins de 100 ms, est un faux départ : l'essai est refait.",
   ],
+  about: [
+    "Mesure ta vitesse de réaction visuelle simple. Le score est la médiane de tes essais : un essai raté par distraction ne la fausse pas, contrairement à la moyenne.",
+    "Ton écran et ta souris ajoutent leur propre retard : on ne compare que des sessions faites sur le même appareil.",
+  ],
+  icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/>',
   category: "Réflexes",
   protocolVersion: 1,
   modes: [

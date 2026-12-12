@@ -23,10 +23,10 @@ export function historyPage(testId: string): Page {
 
     const filters = h("div", { class: "filtres" });
     const chartBox = h("div", { class: "graphique" });
-    const summary = h("div", { class: "comparaison" });
+    const summary = h("div", { class: "tuiles" });
     const table = h("div", {});
-    root.replaceChildren(h("section", { class: "page-historique" },
-      h("h1", {}, `Historique · ${test.name}`),
+    root.replaceChildren(h("section", { class: "page-simple" },
+      h("h1", {}, `${test.name} : toutes les sessions`),
       filters, summary, chartBox, table,
       h("div", { class: "actions" },
         h("a", { class: "bouton principal", href: href({ page: "test", testId: test.id }) }, "Faire le test"),
@@ -43,7 +43,7 @@ export function historyPage(testId: string): Page {
 
       filters.replaceChildren(
         h("div", { class: "segment" }, ...test.modes.map((m) =>
-          h("button", { type: "button", class: "choix-mini", "aria-pressed": String(m === mode), onclick: () => { mode = m; render(); } }, m.label))),
+          h("button", { type: "button", class: "segment-choix", "aria-pressed": String(m === mode), onclick: () => { mode = m; render(); } }, m.label))),
         h("label", { class: "discret" }, "Appareil ",
           h("select", { onchange: (e: Event) => { device = (e.target as HTMLSelectElement).value; render(); } },
             ...devices.map((d) => { const o = h("option", { value: d }, d); o.selected = d === device; return o; }))),
@@ -61,10 +61,10 @@ export function historyPage(testId: string): Page {
         chartBox.replaceChildren();
         destroyChart = progressChart(chartBox, scored.map((s) => ({ date: s.startedAt, value: s.mainScore! })), mode.main);
       } else {
-        chartBox.replaceChildren(h("p", { class: "discret" }, "La courbe apparaît à partir de 2 sessions dans ce mode, sur cet appareil."));
+        chartBox.replaceChildren(h("p", { class: "discret" }, "La courbe s'affiche dès la deuxième session dans ce mode, sur cet appareil."));
       }
 
-      table.replaceChildren(rows.length === 0 ? h("p", { class: "discret" }, "Aucune session.") :
+      table.replaceChildren(rows.length === 0 ? h("p", { class: "discret" }, "Aucune session dans ce mode sur cet appareil.") :
         h("table", { class: "sessions" },
           h("thead", {}, h("tr", {}, h("th", {}, "Date"), h("th", {}, mode.main.label), h("th", {}, "Durée"), h("th", {}, ""))),
           h("tbody", {}, ...[...rows].reverse().map((s) => h("tr", {},

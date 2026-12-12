@@ -2,6 +2,8 @@
 
 Un site pour mesurer mes réflexes et ma mémoire, en français, et surtout pour **suivre l'évolution dans le temps**.
 
+![Accueil](docs/captures/accueil.png)
+
 L'idée vient de [Human Benchmark](https://humanbenchmark.com). Le site est sympa, mais le score y mélange souvent deux choses : ta vraie capacité et ta stratégie. Et rien n'est gardé si tu n'as pas de compte. Ici, chaque test est analysé avec les méthodes utilisées en psychologie expérimentale, et tout reste dans ton navigateur.
 
 ## Les tests
@@ -21,6 +23,12 @@ D'autres arrivent : mémoire des nombres, séquences, mémoire visuelle, Chimp T
 - **Export / import** en JSON, pour ne rien perdre.
 
 Les méthodes sont expliquées dans [docs/METHODES.md](docs/METHODES.md).
+
+| Résultat | Sur téléphone |
+|---|---|
+| ![Résultat du temps de réaction](docs/captures/resultat-reaction.png) | ![Mémoire verbale sur téléphone](docs/captures/telephone-memoire-verbale.png) |
+
+L'interface reprend des idées qui marchent ailleurs : la grande zone de jeu de Human Benchmark (tu cliques, ça démarre), le côté épuré et tout au clavier de Monkeytype, et le résultat avec ta progression juste en dessous.
 
 ## Lancer le site
 

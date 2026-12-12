@@ -16,13 +16,14 @@ const css = (name: string) => getComputedStyle(document.documentElement).getProp
 export function progressChart(container: HTMLElement, points: Point[], metric: MainMetric): () => void {
   const values = points.map((p) => p.value);
   const data: uPlot.AlignedData = [points.map((_, i) => i + 1), values, rollingMedian(values, 5)];
-  const axis = { stroke: css("--texte-2"), grid: { stroke: css("--trait") }, ticks: { stroke: css("--trait") } };
+  const axis = { stroke: css("--cendre"), grid: { stroke: css("--trait") }, ticks: { stroke: css("--trait") }, font: `14px ${css("--police")}`, labelFont: `14px ${css("--police")}` };
   const plain = { ...metric, unit: undefined };
 
   const chart = new uPlot({
     width: container.clientWidth || 600,
     height: 260,
     cursor: { drag: { x: false, y: false } },
+    legend: { show: false },
     scales: { x: { time: false } },
     axes: [
       { ...axis, label: "Session", incrs: [1, 2, 5, 10, 20, 50, 100, 200, 500], values: (_u, ticks) => ticks.map(String) },
@@ -31,13 +32,18 @@ export function progressChart(container: HTMLElement, points: Point[], metric: M
     series: [
       { label: "Date", value: (_u, v) => (v == null ? "—" : formatDate(points[v - 1].date)) },
       {
-        label: "Session", stroke: css("--texte-2"), width: 1,
-        points: { show: true, size: 6, fill: css("--texte-2") },
+        label: "Session", stroke: css("--cendre"), width: 1,
+        points: { show: true, size: 6, fill: css("--cendre") },
         value: (_u, v) => formatValue(v, metric),
       },
-      { label: "Tendance (médiane des 5 dernières)", stroke: css("--accent"), width: 2, points: { show: false }, value: (_u, v) => formatValue(v, metric) },
+      { label: "Tendance (médiane des 5 dernières)", stroke: css("--ambre"), width: 2, points: { show: false }, value: (_u, v) => formatValue(v, metric) },
     ],
   }, data, container);
+
+  const legend = document.createElement("p");
+  legend.className = "legende";
+  legend.innerHTML = 'En gris, chaque session. <span class="ambre">En ambre, la tendance</span> (médiane des 5 dernières).';
+  container.append(legend);
 
   // suit la largeur de la page
   const resize = new ResizeObserver(() => chart.setSize({ width: container.clientWidth, height: 260 }));
@@ -45,5 +51,6 @@ export function progressChart(container: HTMLElement, points: Point[], metric: M
   return () => {
     resize.disconnect();
     chart.destroy();
+    legend.remove();
   };
 }
