@@ -1,0 +1,36 @@
+# Mots retirés de la liste du test de mémoire verbale (un par ligne).
+# Grossièretés et insultes : le test doit rester neutre pour tout le monde.
+bite
+bordel
+branleur
+chiotte
+connard
+connasse
+conne
+couille
+crétin
+débile
+enculé
+enfoiré
+foutre
+garce
+gouine
+merde
+nichon
+pédale
+pédé
+pétasse
+pisse
+pute
+putain
+salaud
+salope
+tapette
+teub
+zizi
+nègre
+négro
+bougnoule
+youpin
+bamboula
+fiotte

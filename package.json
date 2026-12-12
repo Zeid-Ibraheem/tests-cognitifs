@@ -1,0 +1,23 @@
+{
+  "name": "tests-cognitifs",
+  "version": "0.1.0",
+  "description": "Tests cognitifs en français (réflexes, mémoire) avec suivi de progression et analyses scientifiques",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "verifier": "tsc --noEmit && vitest run && vite build"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "uplot": "1.6.32"
+  }
+}
