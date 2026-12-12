@@ -4,6 +4,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Numéros : [v
 
 ## [Non publié]
 
+### Ajouté
+- Publication automatique du site sur GitHub Pages après vérification.
+
 ## [0.2.0] - 2026-12-12
 
 ### Modifié
