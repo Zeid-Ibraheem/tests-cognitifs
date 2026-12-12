@@ -4,6 +4,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Numéros : [v
 
 ## [Non publié]
 
+## [0.2.0] - 2026-12-12
+
 ### Modifié
 - Nouvelle interface : fond noir, un seul accent ambre pour les mesures, police Archivo intégrée au site.
 - Accueil en liste avec le dernier score et une mini-courbe par test.
