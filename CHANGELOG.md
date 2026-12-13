@@ -4,6 +4,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Numéros : [v
 
 ## [Non publié]
 
+## [0.3.0] - 2026-12-13
+
 ### Ajouté
 - Publication automatique du site sur GitHub Pages après vérification.
 - Six nouveaux jeux, pour avoir tous ceux de Human Benchmark : mémoire des séquences (Arcade, et Standard selon la règle de Corsi), Aim Trainer (avec le débit de Fitts), mémoire des nombres (Arcade, Standard, à l'envers), Chimp Test, mémoire visuelle, vitesse de frappe.
