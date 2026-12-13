@@ -41,7 +41,7 @@ export interface Run {
   abort(): void;
 }
 
-export type Category = "Réflexes" | "Mémoire" | "Attention" | "Fonctions exécutives";
+export type Category = "Réflexes" | "Mémoire" | "Dextérité" | "Attention" | "Fonctions exécutives";
 
 export interface TestDefinition {
   id: string;

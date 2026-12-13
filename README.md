@@ -8,12 +8,22 @@ L'idée vient de [Human Benchmark](https://humanbenchmark.com). Le site est symp
 
 ## Les tests
 
-| Test | Ce qui est mesuré | Ce qui change par rapport à Human Benchmark |
+Les 8 tests de Human Benchmark, avec à chaque fois une analyse en plus :
+
+| Test | Ce qui est mesuré | Ce qui change |
 |---|---|---|
 | Temps de réaction | Vitesse de réaction simple | Médiane plutôt que moyenne, faux départs repérés, mode 20 essais pour un résultat stable |
-| Mémoire verbale | Mémoire de reconnaissance | Score d′ (ta mémoire sans l'effet du « je dis vu au hasard »), précision selon la fréquence des mots et selon le temps écoulé |
+| Mémoire des séquences | Mémoire des positions et de leur ordre | Mode Standard selon la règle du test de Corsi (2 essais par longueur) |
+| Aim Trainer | Vitesse et précision des gestes | Débit selon la loi de Fitts, clics à côté comptés |
+| Mémoire des nombres | Empan de chiffres | Mode Standard à 2 essais par longueur, mode « à l'envers » |
+| Mémoire verbale | Mémoire de reconnaissance | Score d′ (ta mémoire sans l'effet du « je dis vu au hasard »), précision selon la fréquence des mots et le temps écoulé |
+| Chimp Test | Mémoire visuelle immédiate | Durée de chaque essai enregistrée |
+| Mémoire visuelle | Mémoire d'une image entière | Nombre de cases retenues, erreurs par niveau |
+| Vitesse de frappe | Mots par minute en français | Vitesse nette (seuls les caractères justes comptent) et précision séparées |
 
-D'autres arrivent : mémoire des nombres, séquences, mémoire visuelle, Chimp Test, vigilance (PVT), N-back, Stroop…
+![Chimp Test](docs/captures/chimp-test.png)
+
+À venir : vigilance (PVT), N-back, Stroop, Go/No-Go…
 
 ## Ce que je trouve utile
 
@@ -28,7 +38,7 @@ Les méthodes sont expliquées dans [docs/METHODES.md](docs/METHODES.md).
 |---|---|
 | ![Résultat du temps de réaction](docs/captures/resultat-reaction.png) | ![Mémoire verbale sur téléphone](docs/captures/telephone-memoire-verbale.png) |
 
-L'interface reprend des idées qui marchent ailleurs : la grande zone de jeu de Human Benchmark (tu cliques, ça démarre), le côté épuré et tout au clavier de Monkeytype, et le résultat avec ta progression juste en dessous.
+L'interface reprend celle de Human Benchmark en plus « cartoon » : un grand bandeau bleu où tu cliques et ça démarre, ton record visible avant même de jouer, le résultat en gros, et ta progression juste en dessous. Tout se joue aussi au clavier (Espace, Échap).
 
 ## Lancer le site
 

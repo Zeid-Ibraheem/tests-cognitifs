@@ -60,8 +60,54 @@ Une forme écrite plus souvent employée autrement qu'en nom (« pour », « for
 
 Pour chaque mot déjà vu, on note combien de mots se sont écoulés depuis sa dernière apparition. Le résultat donne le taux de reconnaissance après 1 à 5, 6 à 20, et 21 mots et plus.
 
+## Mémoire des séquences
+
+Des cases d'une grille 3 × 3 s'allument dans un ordre, qu'il faut refaire.
+
+- **Arcade** : comme Human Benchmark, la même suite s'allonge d'une case à chaque niveau, et une erreur termine la partie.
+- **Standard** : règle du test des blocs de Corsi (Corsi, 1972), le test de référence de la mémoire visuo-spatiale. Chaque essai a une nouvelle suite, avec deux essais par longueur. On passe à la longueur suivante si l'un des deux est réussi, et la partie s'arrête si les deux sont ratés. Le score est l'empan, c'est-à-dire la plus longue suite refaite. Kessels et al. (2000) ont publié des valeurs normales pour ce test.
+- Une même case ne s'allume jamais deux fois de suite : sinon, l'allumage serait invisible.
+
+## Mémoire des nombres
+
+Un nombre s'affiche pendant 1 s + 0,6 s par chiffre, puis il faut le retaper.
+
+- Le score est l'**empan de chiffres**, un classique des tests de mémoire à court terme. Il tourne autour de 7 chiffres chez l'adulte (Miller, 1956).
+- **Standard** : on commence à 3 chiffres, avec deux essais par longueur, comme dans les épreuves cliniques.
+- **À l'envers** : il faut retaper les chiffres dans l'ordre inverse. On ne fait plus seulement garder l'information, on la manipule. C'est la mémoire de travail, et l'empan y est en général plus court.
+- Le premier chiffre n'est jamais 0. Les espaces tapés dans la réponse sont ignorés.
+
+## Chimp Test
+
+Des chiffres sont placés sur une grille de 8 × 5. Au premier clic, sur le 1, tous les autres se cachent. Chaque réussite ajoute un chiffre, et 3 erreurs terminent la partie. Le test vient d'une étude de l'université de Kyoto, où de jeunes chimpanzés faisaient mieux que des étudiants quand les chiffres restaient très peu de temps à l'écran (Inoue et Matsuzawa, 2007).
+
+## Mémoire visuelle
+
+Au niveau n, n + 2 cases s'allument pendant une seconde. La grille grandit quand le nombre de cases augmente, avec au plus 45 % des cases allumées. Trois erreurs dans un niveau coûtent une vie, et la partie compte 3 vies. Contrairement aux séquences, l'ordre ne compte pas : on retient une image entière.
+
+## Aim Trainer
+
+Une cible de 38 px de rayon apparaît à chaque fois. La première lance le chrono, puis viennent 30 cibles chronométrées. La cible suivante apparaît toujours à au moins trois rayons de la précédente.
+
+- **Score** : le temps moyen par cible.
+- **Débit (loi de Fitts)** : la difficulté d'une cible est ID = log2(D / W + 1), où D est la distance depuis la cible précédente et W sa largeur. Le débit est ID divisé par le temps, en bits par seconde, en moyenne sur les cibles. Il compare des gestes de difficulté différente. C'est la mesure utilisée pour évaluer les souris et les écrans tactiles (Fitts, 1954 ; MacKenzie, 1992).
+- Les clics à côté sont comptés à partir du départ.
+
+## Vitesse de frappe
+
+On recopie un texte d'environ 200 caractères. Les textes ont été écrits pour le site, en français courant avec accents.
+
+- **Mots par minute** : un mot vaut 5 caractères, la convention des tests de frappe. On ne compte que les caractères justes à la fin, sur le temps entre la première et la dernière frappe.
+- **Précision** : la part des frappes justes du premier coup. Une erreur corrigée reste comptée.
+
 ## Sources
 
+- Corsi, P. M. (1972). *Human memory and the medial temporal region of the brain*. Thèse, Université McGill.
+- Fitts, P. M. (1954). The information capacity of the human motor system in controlling the amplitude of movement. *Journal of Experimental Psychology*, 47(6), 381–391.
+- Inoue, S., & Matsuzawa, T. (2007). Working memory of numerals in chimpanzees. *Current Biology*, 17(23), R1004–R1005.
+- Kessels, R. P. C., van Zandvoort, M. J. E., Postma, A., Kappelle, L. J., & de Haan, E. H. F. (2000). The Corsi Block-Tapping Task: standardization and normative data. *Applied Neuropsychology*, 7(4), 252–258.
+- MacKenzie, I. S. (1992). Fitts' law as a research and design tool in human-computer interaction. *Human-Computer Interaction*, 7(1), 91–139.
+- Miller, G. A. (1956). The magical number seven, plus or minus two. *Psychological Review*, 63(2), 81–97.
 - Basner, M., & Dinges, D. F. (2011). Maximizing sensitivity of the psychomotor vigilance test (PVT) to sleep loss. *Sleep*, 34(5), 581–591.
 - Glanzer, M., & Adams, J. K. (1985). The mirror effect in recognition memory. *Memory & Cognition*, 13, 8–20.
 - Hautus, M. J. (1995). Corrections for extreme proportions and their biasing effects on estimated values of d′. *Behavior Research Methods, Instruments, & Computers*, 27, 46–51.

@@ -8,7 +8,8 @@ src/
 ├── stats/      calculs purs : médiane, d′, loi normale, comparaison à l'historique
 ├── storage/    enregistrement : interface SessionStore + IndexedDB, mémoire, export JSON, réglages
 ├── tests/      un dossier par test + catalog.ts (la liste)
-│   └── <test>/ logic.ts (règles, sans affichage) · view.ts (affichage, saisie) · index.ts (définition)
+│   ├── <test>/ logic.ts (règles, sans affichage) · view.ts (affichage, saisie) · index.ts (définition)
+│   └── shared/ pièces communes à plusieurs jeux : empan (span.ts), grille de cases (board.ts), vies (status.ts)
 └── ui/         pages (accueil, test, historique, réglages), graphique, navigation
 ```
 

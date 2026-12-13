@@ -1,5 +1,6 @@
 // Point d'entrée : stockage, réglages, navigation.
-import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/fredoka";
+import "@fontsource-variable/nunito";
 import "./style.css";
 import { IndexedDbStore } from "./storage/indexeddb-store";
 import { MemoryStore } from "./storage/memory-store";
